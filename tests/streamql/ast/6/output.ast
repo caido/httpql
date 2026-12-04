@@ -1,0 +1,1 @@
+(((sse.event.eq:"message" and sse.id.ne:"42") and sse.raw.cont:"token") and (sse.len.gt:10 or sse.created_at.lt:"2026-01-14H12:00:00Z"))

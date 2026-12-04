@@ -118,6 +118,61 @@ describe("deserialize", () => {
     });
   });
 
+  it("should parse StreamQL sse event expression", () => {
+    const query = 'sse.event.eq:"message"';
+
+    const filter = deserialize(query)._unsafeUnwrap();
+
+    expect(filter).to.deep.equal({
+      sse: {
+        event: {
+          operator: OperatorString.Eq,
+          value: "message",
+          isRaw: false,
+        },
+      },
+    });
+  });
+
+  it("should parse StreamQL sse id expression", () => {
+    const query = "sse.id.regex:/^4[0-9]$/";
+
+    const filter = deserialize(query)._unsafeUnwrap();
+
+    expect(filter).to.deep.equal({
+      sse: {
+        id: {
+          operator: OperatorString.Regex,
+          value: "^4[0-9]$",
+          isRaw: true,
+        },
+      },
+    });
+  });
+
+  it("should parse StreamQL sse len expression", () => {
+    const query = "sse.len.lt:42";
+
+    const filter = deserialize(query)._unsafeUnwrap();
+
+    expect(filter).to.deep.equal({
+      sse: {
+        len: {
+          operator: OperatorInt.Lt,
+          value: 42,
+        },
+      },
+    });
+  });
+
+  it("should fail given a websocket field on sse", () => {
+    const query = 'sse.format.eq:"binary"';
+
+    const result = deserialize(query);
+
+    expect(result.isErr()).to.be.true;
+  });
+
   it("should fail given a quoted ws len value", () => {
     const query = 'ws.len.lt:"12"';
 

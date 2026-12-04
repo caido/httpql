@@ -26,7 +26,7 @@ const readFile = (path: string) => {
 
 describe("streamql", () => {
   describe("ast", () => {
-    const cases = [1, 2, 3, 4, 5];
+    const cases = [1, 2, 3, 4, 5, 6];
     for (const c of cases) {
       it(`Case ${c}`, () => {
         const input = readFile(`ast/${c}/input.streamql`);
@@ -41,7 +41,7 @@ describe("streamql", () => {
   });
 
   describe("error", () => {
-    const cases = [1, 2, 3, 4, 5, 6];
+    const cases = [1, 2, 3, 4, 5, 6, 7];
     for (const c of cases) {
       it(`Case ${c}`, () => {
         const input = readFile(`error/${c}/input.streamql`);

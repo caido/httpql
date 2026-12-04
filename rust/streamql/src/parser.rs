@@ -230,6 +230,43 @@ fn build_ws_clause_ast(pair: Pair<Rule>) -> Result<ClauseWs> {
     Ok(clause)
 }
 
+fn build_sse_clause_ast(pair: Pair<Rule>) -> Result<ClauseSse> {
+    let mut clause = ClauseSse::default();
+
+    let mut pair = pair.into_inner();
+    let field = pair.next().required("SseClause.field")?;
+    let expr = pair.next().required("SseClause.expr")?;
+    match field.as_rule() {
+        Rule::SseStringFieldName => match field.as_str() {
+            "event" => {
+                clause.event = Some(build_expr_string_ast(expr)?);
+            }
+            "id" => {
+                clause.id = Some(build_expr_string_ast(expr)?);
+            }
+            "raw" => {
+                clause.raw = Some(build_expr_string_ast(expr)?);
+            }
+            t => unknown!("SseStringFieldName.{}", t),
+        },
+        Rule::SseDateFieldName => match field.as_str() {
+            "created_at" => {
+                clause.created_at = Some(build_expr_date_ast(expr)?);
+            }
+            t => unknown!("SseDateFieldName.{}", t),
+        },
+        Rule::SseIntFieldName => match field.as_str() {
+            "len" => {
+                clause.len = Some(build_expr_int_ast(expr)?);
+            }
+            t => unknown!("SseIntFieldName.{}", t),
+        },
+        t => unknown!("SseClause.field.{:?}", t),
+    };
+
+    Ok(clause)
+}
+
 fn build_preset_clause_ast(pair: Pair<Rule>) -> Result<Query> {
     let mut pair = pair.into_inner();
 
@@ -277,6 +314,13 @@ fn build_clause_ast(pair: Pair<Rule>) -> Result<Query> {
         Rule::WsClause => {
             let query = Query {
                 websocket: Some(build_ws_clause_ast(pair)?),
+                ..Default::default()
+            };
+            Ok(query)
+        }
+        Rule::SseClause => {
+            let query = Query {
+                sse: Some(build_sse_clause_ast(pair)?),
                 ..Default::default()
             };
             Ok(query)
