@@ -13,6 +13,7 @@ Or  = { "OR" | "or" }
 
 // Namespaces
 WsNamespace     = _{ "ws" }
+SseNamespace    = _{ "sse" }
 StreamNamespace = _{ "stream" }
 PresetNamespace = _{"preset"}
 
@@ -20,6 +21,11 @@ PresetNamespace = _{"preset"}
 WsStringFieldName = { "direction" | "raw" | "format" }
 WsDateFieldName   = { "created_at" }
 WsIntFieldName = { "len" }
+
+// SSE field names
+SseStringFieldName = { "event" | "id" | "raw" }
+SseDateFieldName   = { "created_at" }
+SseIntFieldName    = { "len" }
 
 // Stream field names
 StreamStringFieldName = { "host" | "path" | "source" | "protocol" }
@@ -76,6 +82,12 @@ WsClause = ${
   | WsNamespace ~ Dot ~ WsIntFieldName ~ Dot ~ IntExpression
 }
 
+SseClause = ${
+    SseNamespace ~ Dot ~ SseStringFieldName ~ Dot ~ StringExpression
+  | SseNamespace ~ Dot ~ SseDateFieldName ~ Dot ~ DateExpression
+  | SseNamespace ~ Dot ~ SseIntFieldName ~ Dot ~ IntExpression
+}
+
 StreamClause = ${
     StreamNamespace ~ Dot ~ StreamIntFieldName ~ Dot ~ IntExpression
   | StreamNamespace ~ Dot ~ StreamStringFieldName ~ Dot ~ StringExpression
@@ -87,6 +99,6 @@ PresetClause = ${
 }
 
 // Query
-Clause          = _{ WsClause | StreamClause | PresetClause | LeftParen ~ Query ~ RightParen }
+Clause          = _{ WsClause | SseClause | StreamClause | PresetClause | LeftParen ~ Query ~ RightParen }
 LogicalOperator = _{ And | Or }
 Query           =  { (Clause ~ (LogicalOperator ~ Clause)*)? }

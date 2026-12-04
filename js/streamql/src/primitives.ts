@@ -6,6 +6,7 @@ export type Query = {
   OR?: Maybe<[Query, Query]>;
   preset?: Maybe<ExprPreset>;
   websocket?: Maybe<ClauseWs>;
+  sse?: Maybe<ClauseSse>;
   stream?: Maybe<ClauseStream>;
 };
 
@@ -14,6 +15,14 @@ export type ClauseWs = {
   raw?: Maybe<ExprString>;
   direction?: Maybe<ExprString>;
   format?: Maybe<ExprString>;
+  len?: Maybe<ExprInt>;
+};
+
+export type ClauseSse = {
+  createdAt?: Maybe<ExprDate>;
+  event?: Maybe<ExprString>;
+  id?: Maybe<ExprString>;
+  raw?: Maybe<ExprString>;
   len?: Maybe<ExprInt>;
 };
 
