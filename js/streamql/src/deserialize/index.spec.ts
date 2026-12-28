@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { OperatorInt, OperatorString } from "../primitives.js";
+import { OperatorDate, OperatorInt, OperatorString } from "../primitives.js";
 
 import { deserialize } from "./index.js";
 
@@ -145,6 +145,37 @@ describe("deserialize", () => {
           operator: OperatorString.Regex,
           value: "^4[0-9]$",
           isRaw: true,
+        },
+      },
+    });
+  });
+
+  it("should parse StreamQL sse raw expression", () => {
+    const query = 'sse.raw.cont:"token"';
+
+    const filter = deserialize(query)._unsafeUnwrap();
+
+    expect(filter).to.deep.equal({
+      sse: {
+        raw: {
+          operator: OperatorString.Cont,
+          value: "token",
+          isRaw: false,
+        },
+      },
+    });
+  });
+
+  it("should parse StreamQL sse created_at expression", () => {
+    const query = 'sse.created_at.gt:"2026-01-14T12:00:00Z"';
+
+    const filter = deserialize(query)._unsafeUnwrap();
+
+    expect(filter).to.deep.equal({
+      sse: {
+        createdAt: {
+          operator: OperatorDate.Gt,
+          value: "2026-01-14T12:00:00Z",
         },
       },
     });
