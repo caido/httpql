@@ -27,6 +27,7 @@
 
   // Namespaces
   WsNamespace { "ws" }
+  SseNamespace { "sse" }
   StreamNamespace { "stream" }
   PresetNamespace { "preset" }
 
@@ -34,6 +35,11 @@
   WsStringFieldName { "direction" | "raw" | "format" }
   WsDateFieldName   { "created_at" }
   WsIntFieldName    { "len" }
+
+  // SSE field names
+  SseStringFieldName { "event" | "id" | "raw" }
+  SseDateFieldName   { "created_at" }
+  SseIntFieldName    { "len" }
 
   // Stream field names
   StreamStringFieldName { "host" | "path" | "source" | "protocol" }
@@ -103,6 +109,12 @@ WsClause {
   | WsNamespace Dot WsIntFieldName Dot IntExpression
 }
 
+SseClause {
+    SseNamespace Dot SseStringFieldName Dot StringExpression
+  | SseNamespace Dot SseDateFieldName Dot DateExpression
+  | SseNamespace Dot SseIntFieldName Dot IntExpression
+}
+
 StreamClause {
     StreamNamespace Dot StreamIntFieldName Dot IntExpression
   | StreamNamespace Dot StreamStringFieldName Dot StringExpression
@@ -115,7 +127,7 @@ PresetClause {
 }
 
 // Query
-Clause { WsClause | StreamClause | PresetClause }
+Clause { WsClause | SseClause | StreamClause | PresetClause }
 GroupQuery { LeftParen Query? RightParen }
 LogicalQuery { Query !and And Query | Query !or Or Query }
 Query { Clause | GroupQuery | LogicalQuery }

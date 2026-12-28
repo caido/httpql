@@ -34,6 +34,7 @@ mod tests {
     #[case(3)]
     #[case(4)]
     #[case(5)]
+    #[case(6)]
     fn test_ast(#[case] case: u32) {
         let input =
             std::fs::read_to_string(format!("../../tests/streamql/ast/{case}/input.streamql"))
@@ -51,6 +52,7 @@ mod tests {
     #[case(4)]
     #[case(5)]
     #[case(6)]
+    #[case(7)]
     fn test_error(#[case] case: u32) {
         let input =
             std::fs::read_to_string(format!("../../tests/streamql/error/{case}/input.streamql"))

@@ -7,6 +7,7 @@ import { type Query } from "../primitives.js";
 import { isPresent } from "../utils.js";
 
 import { deserializePresetClause } from "./clause.preset.js";
+import { deserializeSseClause } from "./clause.sse.js";
 import { deserializeStreamClause } from "./clause.stream.js";
 import { deserializeWsClause } from "./clause.websocket.js";
 
@@ -32,6 +33,13 @@ export const deserializeClause = (
   if (isPresent(wsClause)) {
     return deserializeWsClause(wsClause, doc).map((websocket) => ({
       websocket,
+    }));
+  }
+
+  const sseClause = node.getChild(terms.SseClause);
+  if (isPresent(sseClause)) {
+    return deserializeSseClause(sseClause, doc).map((sse) => ({
+      sse,
     }));
   }
 

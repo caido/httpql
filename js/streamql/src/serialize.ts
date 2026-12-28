@@ -2,6 +2,7 @@ import { err, ok, Result } from "neverthrow";
 
 import { InvalidQuery, type StreamQLError } from "./errors.js";
 import type {
+  ClauseSse,
   ClauseStream,
   ClauseWs,
   ExprBool,
@@ -28,6 +29,9 @@ const serializeClauseRequestResponse = (
   }
   if (isPresent(query.websocket)) {
     return serializeClauseWs(query.websocket).map((str) => `ws.${str}`);
+  }
+  if (isPresent(query.sse)) {
+    return serializeClauseSse(query.sse).map((str) => `sse.${str}`);
   }
   if (isPresent(query.AND)) {
     if (query.AND.length !== 2) {
@@ -64,6 +68,28 @@ const serializeClauseWs = (value: ClauseWs): Result<string, StreamQLError> => {
   }
   if (isPresent(value.format)) {
     return serializeExprString(value.format).map((str) => `format.${str}`);
+  }
+  if (isPresent(value.len)) {
+    return serializeExprInt(value.len).map((str) => `len.${str}`);
+  }
+
+  return err(new InvalidQuery());
+};
+
+const serializeClauseSse = (
+  value: ClauseSse,
+): Result<string, StreamQLError> => {
+  if (isPresent(value.createdAt)) {
+    return serializeExprDate(value.createdAt).map((str) => `created_at.${str}`);
+  }
+  if (isPresent(value.event)) {
+    return serializeExprString(value.event).map((str) => `event.${str}`);
+  }
+  if (isPresent(value.id)) {
+    return serializeExprString(value.id).map((str) => `id.${str}`);
+  }
+  if (isPresent(value.raw)) {
+    return serializeExprString(value.raw).map((str) => `raw.${str}`);
   }
   if (isPresent(value.len)) {
     return serializeExprInt(value.len).map((str) => `len.${str}`);

@@ -5,6 +5,7 @@ pub struct Query {
     pub preset: Option<ExprPreset>,
     pub stream: Option<ClauseStream>,
     pub websocket: Option<ClauseWs>,
+    pub sse: Option<ClauseSse>,
     pub and: Option<(Box<Query>, Box<Query>)>,
     pub or: Option<(Box<Query>, Box<Query>)>,
 }
@@ -19,6 +20,9 @@ impl fmt::Display for Query {
         }
         if let Some(expr) = &self.websocket {
             return write!(f, "ws.{}", expr);
+        }
+        if let Some(expr) = &self.sse {
+            return write!(f, "sse.{}", expr);
         }
         if let Some(expr) = &self.and {
             return write!(f, "({} and {})", expr.0, expr.1);
@@ -87,6 +91,36 @@ impl fmt::Display for ClauseWs {
         }
         if let Some(expr) = &self.format {
             return write!(f, "format.{}", expr);
+        }
+        if let Some(expr) = &self.len {
+            return write!(f, "len.{}", expr);
+        }
+        Err(fmt::Error)
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ClauseSse {
+    pub event: Option<ExprString>,
+    pub id: Option<ExprString>,
+    pub raw: Option<ExprString>,
+    pub created_at: Option<ExprDate>,
+    pub len: Option<ExprInt>,
+}
+
+impl fmt::Display for ClauseSse {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some(expr) = &self.created_at {
+            return write!(f, "created_at.{}", expr);
+        }
+        if let Some(expr) = &self.event {
+            return write!(f, "event.{}", expr);
+        }
+        if let Some(expr) = &self.id {
+            return write!(f, "id.{}", expr);
+        }
+        if let Some(expr) = &self.raw {
+            return write!(f, "raw.{}", expr);
         }
         if let Some(expr) = &self.len {
             return write!(f, "len.{}", expr);

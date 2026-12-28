@@ -11,11 +11,16 @@ export const highlight: NodePropSource = styleTags({
 
   // Namespaces
   WsNamespace: tags.attributeName,
+  SseNamespace: tags.attributeName,
   StreamNamespace: tags.attributeName,
 
   // Fields
   WsStringFieldName: tags.attributeName,
   WsDateFieldName: tags.attributeName,
+  WsIntFieldName: tags.attributeName,
+  SseStringFieldName: tags.attributeName,
+  SseDateFieldName: tags.attributeName,
+  SseIntFieldName: tags.attributeName,
   StreamBoolFieldName: tags.attributeName,
   StreamIntFieldName: tags.attributeName,
   StreamStringFieldName: tags.attributeName,
